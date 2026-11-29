@@ -29,7 +29,7 @@ FAQ = [
     ("Welke tools zijn er voor actief beheer en nazorg?",
      "Onder meer de Actiefbeheerscan, PortefeuilleSignalen, het Onlineklantportaal, Blinqx rekentools voor uw "
      "website, nieuwsbrieven van DFO, Marketingbieb.nl, ondersteuning en een leergang van Helder Beheerd, "
-     "ActievBeheer en de modeldocumenten van DFO Nazorg."),
+     "Hypotheekservicegesprek.nl en de modeldocumenten van DFO Nazorg."),
     ("Wie zit er achter Actiefbeheer.nl?",
      "Actiefbeheer.nl is een activiteit van Blinqx Verzekering & Hypotheek, Hullenbergweg 109, "
      "1101 CL Amsterdam, telefoon 020 - 758 21 11."),

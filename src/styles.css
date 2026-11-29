@@ -309,3 +309,4 @@ img{max-width:100%;height:auto}
 
 .t-short{display:none}
 .tm-links a{color:#E8EDF4}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual}

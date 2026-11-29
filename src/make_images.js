@@ -53,7 +53,7 @@ const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 
 const ICON_FOR = {
   'index': 'customer-profile', 'daarom-actief-beheer': 'handshake', 'actiefbeheerscan': 'dashboard',
-  'consumenten': 'support', 'contact': 'contact', 'wat-zegt-de-afm-over-nazorg-en-actiefbeheer': 'government',
+  'consumenten': 'questionnaire', 'contact': 'contact', 'wat-zegt-de-afm-over-nazorg-en-actiefbeheer': 'government',
 };
 
 (async () => {
