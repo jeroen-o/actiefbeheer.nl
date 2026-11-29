@@ -12,8 +12,8 @@ Gebruik:  python3 src/build.py
 import base64, json, pathlib, re
 
 # Publieke basis-URL (met / aan het eind). Nodig voor deel-previews (WhatsApp, LinkedIn,
-# Facebook): die vereisen absolute URL's. Aanpassen zodra actiefbeheer.nl hierheen wijst.
-BASE_URL = "https://jeroen-o.github.io/actiefbeheer.nl/"
+# Facebook): die vereisen absolute URL's. Moet overeenkomen met het domein in CNAME.
+BASE_URL = "https://actiefbeheer.nl/"
 
 CONTACT = {
     "naam": "Blinqx Verzekering &amp; Hypotheek",

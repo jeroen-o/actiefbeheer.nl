@@ -20,4 +20,4 @@ Daarna opnieuw genereren:
 ## Delen (WhatsApp, LinkedIn, Facebook) en favicon
 - Deeltekst per pagina: `og_title` en `og_description` in de meta-regel van `src/pages/<pagina>.html`
 - Deelafbeeldingen (`og/*.png`, 1200×630) en favicons opnieuw maken: `node src/make_images.js`
-- Basis-URL voor de previews: `BASE_URL` in `src/build.py` (aanpassen als het domein actiefbeheer.nl hierheen wijst)
+- Basis-URL voor de previews: `BASE_URL` in `src/build.py` (moet overeenkomen met `CNAME`)
