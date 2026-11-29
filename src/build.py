@@ -49,8 +49,8 @@ def team_html(kind):
         if kind == "footer":
             out.append(f'''<li class="tm">
   <img src="{{{{img:{p["foto"]}}}}}" alt="{p["naam"]}" width="56" height="56" loading="lazy">
-  <div><strong>{p["naam"]}</strong><span>{p["functie"]}</span>
-  <a href="tel:{p["tel_link"]}">{p["tel"]}</a> · <a href="mailto:{p["email"]}">E-mail</a> · <a href="{p["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div><strong>{p["naam"]}</strong><span class="tm-role">{p["functie"]}</span>
+  <div class="tm-links"><a href="tel:{p["tel_link"]}" aria-label="Bel {p["naam"]}">{{{{icon:contact}}}}<span class="t-full">{p["tel"]}</span><span class="t-short">Bellen</span></a><a href="mailto:{p["email"]}" aria-label="Mail {p["naam"]}">{{{{icon:mail}}}}<span>E-mail</span></a><a href="{p["linkedin"]}" target="_blank" rel="noopener" aria-label="{p["naam"]} op LinkedIn"><span class="li-ic">{LINKEDIN_SVG}</span><span>LinkedIn</span></a></div></div>
 </li>''')
         else:
             out.append(f'''<article class="person">
