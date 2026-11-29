@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actiefbeheer.nl – Alles over actief klantbeheer</title>
+<meta name="description" content="Bestaande klanten zijn het meest waardevolle bezit van jouw kantoor. Toepassingen voor nazorg en actief beheer van de portefeuille.">
+<style>
+:root{
+  --navy:#1D2632; --navy-2:#273242; --yellow:#FFCD00; --yellow-soft:#FFF5CC;
+  --cream:#EEE3C3; --blue-grey:#CAD5E3; --teal:#6DA6B9; --orange:#EA973E; --pink:#E46F90;
+  --ink:#1D2632; --muted:#5A6573; --line:#E3E8EF; --bg:#FFFFFF; --bg-alt:#F6F8FB;
+  --radius:16px; --maxw:1180px;
+  --font:"Metropolis","Montserrat","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yellow);color:var(--navy);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand .mark{width:38px;height:38px;color:var(--yellow)}
+.brand b{color:var(--yellow);font-weight:700}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#E8EDF4;transition:background .15s,color .15s}
+.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.menu a[aria-current="page"]{background:var(--yellow);color:var(--navy)}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;padding:6px}
+@media (max-width:900px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:72px;background:var(--navy);flex-direction:column;padding:8px 16px 18px;border-top:1px solid rgba(255,255,255,.08)}
+  .menu.open{display:flex}
+  .menu a{border-radius:10px;padding:12px 14px}
+}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:88px 0 104px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.eyebrow::before{content:"";width:10px;height:11px;background:var(--yellow);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .lead{font-size:clamp(19px,2.2vw,23px);font-weight:600;color:#fff;margin:0 0 18px}
+.hero p{color:#C9D2DE;margin:0 0 14px;max-width:62ch}
+.hero p a{color:var(--yellow);text-decoration:none;font-weight:600}
+.hero p a:hover{text-decoration:underline}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;border:2px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--yellow);color:var(--navy)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,205,0,.3)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:400px;justify-self:end;width:100%}
+.hex{position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hero-art .h1{inset:6% 8% 10% 8%;background:var(--yellow)}
+.hero-art .h2{width:34%;aspect-ratio:.87;left:-4%;bottom:0;background:var(--teal)}
+.hero-art .h3{width:22%;aspect-ratio:.87;right:0;top:0;background:var(--pink)}
+.hero-art .icon{position:absolute;inset:26% 28% 30% 28%;color:var(--navy)}
+.hero-bg{position:absolute;right:-120px;top:-140px;width:520px;height:600px;background:var(--navy-2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);opacity:.7}
+@media (max-width:900px){
+  .hero{padding:56px 0 72px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-art{display:none}
+}
+
+/* Sections */
+section{padding:88px 0}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
+.section-head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 0;max-width:20ch}
+.section-head p{color:var(--muted);max-width:52ch;margin:0}
+.eyebrow.dark{color:var(--navy)}
+.eyebrow.dark::before{background:var(--yellow)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(29,38,50,.10);border-color:transparent}
+.badge{width:60px;height:66px;display:grid;place-items:center;background:var(--yellow-soft);color:var(--navy);margin-bottom:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:background .18s}
+.badge svg{width:34px;height:34px}
+.card:hover .badge{background:var(--yellow)}
+.card .tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.card h3{font-size:21px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+.card p{color:var(--muted);margin:0 0 22px;font-size:16px}
+.card strong{color:var(--ink)}
+.more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--navy);text-decoration:none}
+.more svg{width:18px;height:18px;transition:transform .15s}
+.more::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.card:hover .more svg{transform:translateX(3px)}
+.more span{border-bottom:2px solid var(--yellow)}
+.card.featured{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.featured p{color:#C9D2DE}
+.card.featured .tag{color:var(--yellow)}
+.card.featured .badge{background:var(--yellow)}
+.card.featured .more{color:#fff}
+
+/* Downloads */
+.alt{background:var(--yellow-soft)}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.dl{grid-template-columns:1fr}}
+.dl-item{display:flex;align-items:center;gap:18px;background:#fff;border-radius:var(--radius);padding:22px 24px;text-decoration:none;box-shadow:0 1px 0 rgba(29,38,50,.06);transition:transform .15s,box-shadow .15s}
+.dl-item:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(29,38,50,.10)}
+.dl-item .badge{margin:0;flex:none;background:var(--navy);color:var(--yellow);width:54px;height:60px}
+.dl-item .badge svg{width:30px;height:30px}
+.dl-item h3{margin:0;font-size:18px}
+.dl-item small{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:14px}
+.dl-item small svg{width:16px;height:16px}
+.free{display:inline-block;background:var(--yellow);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+
+/* Contact band */
+.band{background:var(--navy);color:#fff;border-radius:24px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-60px;bottom:-80px;width:240px;height:270px;background:var(--yellow);opacity:.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.band h2{margin:0 0 8px;font-size:clamp(24px,3vw,32px);letter-spacing:-.01em}
+.band p{margin:0;color:#C9D2DE}
+.band .cta-row{margin:0;position:relative;z-index:1}
+@media (max-width:800px){.band{grid-template-columns:1fr;padding:32px 24px}}
+
+/* Footer */
+footer{background:var(--navy);color:#C9D2DE;padding:64px 0 32px;margin-top:0;font-size:15px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+@media (max-width:800px){.foot{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+footer a{text-decoration:none;color:#E8EDF4}
+footer a:hover{color:var(--yellow)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer address{font-style:normal;line-height:1.8}
+.contact-line{display:flex;align-items:center;gap:10px}
+.contact-line svg{width:18px;height:18px;color:var(--yellow);flex:none}
+.hb-logo{background:#fff;border-radius:12px;padding:12px 16px;display:inline-block;margin-top:18px}
+.hb-logo img{height:44px;width:auto}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:#8D99A8}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar inhoud</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Actiefbeheer.nl – home">
+      <span class="mark">{{icon:hexagon}}</span>
+      <span>Actiefbeheer<b>.nl</b></span>
+    </a>
+    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">{{icon:menu}}</button>
+    <ul class="menu" id="menu">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="https://www.actiefbeheer.nl/daarom-actief-beheer">Daarom actief beheer</a></li>
+      <li><a href="https://www.actiefbeheer.nl/actiefbeheerscan">Actiefbeheerscan</a></li>
+      <li><a href="https://www.actiefbeheer.nl/consumenten">Consumenten</a></li>
+      <li><a href="https://www.actiefbeheer.nl/contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Actiefbeheer.nl</span>
+      <h1>Alles over <em>actief klantbeheer</em> van uw klanten</h1>
+      <p class="lead">Bestaande klanten zijn het meest waardevolle bezit van jouw kantoor.</p>
+      <p>Als adviseur en ondernemer ben je veelal gericht op het binnenhalen van nieuwe klanten. Toch ligt de makkelijkste en meest voorspelbare bron van (nieuwe) inkomsten heel dichtbij: bestaande (loyale) klanten die bekend zijn met de organisatie.</p>
+      <p>Onderstaand tref je diverse toepassingen aan om de nazorg en het actief beheer van de portefeuille in te richten. Je kunt zelf een keuze maken uit een van de toepassingen of contact opnemen voor een vrijblijvend gesprek over de mogelijkheden. Bel <a href="tel:+31207582111">020-7582111</a> of stuur een mail naar <a href="mailto:info@hypotheekbond.nl">info@hypotheekbond.nl</a>. Wij helpen je graag.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.actiefbeheer.nl/daarom-actief-beheer">Lees meer {{icon:forward}}</a>
+        <a class="btn btn-ghost" href="#toepassingen">Bekijk de toepassingen</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hex h1"></div><div class="hex h2"></div><div class="hex h3"></div>
+      <div class="icon">{{icon:customer profile}}</div>
+    </div>
+  </div>
+</div>
+
+<section id="toepassingen">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">Toepassingen</span>
+        <h2>Nazorg en actief beheer van de portefeuille</h2>
+      </div>
+      <p>Kies zelf een van de toepassingen, of neem contact op voor een vrijblijvend gesprek over de mogelijkheden.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card featured">
+        <div class="badge">{{icon:government}}</div>
+        <p class="tag">Regelgeving</p>
+        <h3>Wat zegt de AFM over nazorg en actief beheer?</h3>
+        <p>Onderhoud en nazorg bij een financieel product zijn belangrijk, bijvoorbeeld door periodiek te bekijken of het product nog bij de klantsituatie past.</p>
+        <a class="more" href="https://www.actiefbeheer.nl/wat-zegt-de-afm-over-nazorg-en-actiefbeheer"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:dashboard}}</div>
+        <p class="tag">Scan</p>
+        <h3>Actiefbeheerscan</h3>
+        <p>Maak gebruik van de diverse Actiefbeheerscans om het beheer en nazorg optimaal in te richten.</p>
+        <a class="more" href="http://www.actiefbeheerscan.nl" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:life events}}</div>
+        <p class="tag">Signalering</p>
+        <h3>PortefeuilleSignalen</h3>
+        <p>Met PortefeuilleSignalen bedient u relaties als een financiële <strong>coach</strong>. U weet eenvoudig wie u blij kunt maken en op welk moment. Verstuur periodiek het <strong>verantwoord hypotheekrapport</strong>, het rapport is dagelijks voor u en uw klant beschikbaar.</p>
+        <a class="more" href="https://www.portefeuillesignalen.nl/" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:news}}</div>
+        <p class="tag">Content</p>
+        <h3>Financieel Advies Nieuws</h3>
+        <p>Houd uw website actueel. Websites waarop oud nieuws staat worden slecht gewaardeerd. Wij zorgen voor actueel nieuws.</p>
+        <a class="more" href="https://financieeladviesnieuws.nl/aanvraagformulier/" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:mail}}</div>
+        <p class="tag">Nieuwsbrieven</p>
+        <h3>FinanceFeeds</h3>
+        <p>Fraai vormgegeven in uw huisstijl versturen wij uit uw naam steeds gevarieerde artikelen over actuele onderwerpen.</p>
+        <a class="more" href="https://financefeeds.nl" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:calculate}}</div>
+        <p class="tag">Website</p>
+        <h3>Dutch Media Lab</h3>
+        <p>Een perfecte website met mooie, eenvoudig te gebruiken hypotheek-, krediet- en schadeberekentools en rente-overzichten.</p>
+        <a class="more" href="https://dutchmedialab.nl" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:apps}}</div>
+        <p class="tag">Websitetools</p>
+        <h3>Tools voor uw website</h3>
+        <p>Met de tools op uw website biedt u uw klant de ultieme beleving. Tools zorgen voor een hogere klanttevredenheid en voor meer gebruik van uw website.</p>
+        <a class="more" href="https://www.portefeuillesignalen.nl/websitetools/" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:support}}</div>
+        <p class="tag">Ondersteuning</p>
+        <h3>Helder Beheerd Support</h3>
+        <p>Wij nemen het werk uit handen waar u niet aan toekomt. En zorgen ervoor dat er invulling wordt gegeven aan actief klantbeheer.</p>
+        <a class="more" href="https://helderbeheerd.nl/diensten/helder-beheerd-support/" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:education}}</div>
+        <p class="tag">Opleiding</p>
+        <h3>Leergang actief klantbeheer</h3>
+        <p>In deze leergang komt alle kennis die er op het gebied van actief klantbeheer bestaat bij elkaar.</p>
+        <a class="more" href="https://helderbeheerd.nl/diensten/" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:handshake}}</div>
+        <p class="tag">Uitbesteding</p>
+        <h3>ActievBeheer</h3>
+        <p>ActievBeheer is het verlengstuk van uw bedrijf. Wij nemen uit uw naam contact op met uw klant en zorgen voor de invulling van de nazorg.</p>
+        <a class="more" href="https://www.actiev-beheer.nl" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:uwkluis}}</div>
+        <p class="tag">Klantportaal</p>
+        <h3>UwKluis</h3>
+        <p>UwKluis is een online applicatie om gegevens te delen met uw relaties. Op deze manier heeft u als kantoor een doorlopende connectie met uw relatie.</p>
+        <a class="more" href="https://uwkluis.nl/zakelijk/" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+
+      <article class="card">
+        <div class="badge">{{icon:contract}}</div>
+        <p class="tag">Modeldocumenten</p>
+        <h3>DFO Nazorg</h3>
+        <p>Hier vindt u een groot aantal modeldocumenten die u kunnen helpen bij het maken van afspraken met klanten over, en het vastleggen van uw nazorgverplichtingen.</p>
+        <a class="more" href="https://dfonazorg.nl" target="_blank" rel="noopener"><span>Lees meer</span>{{icon:forward}}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="downloads">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow dark">Rapporten &amp; services</span>
+        <h2>Direct aan de slag</h2>
+      </div>
+    </div>
+    <div class="dl">
+      <a class="dl-item" href="https://www.rwwr.nl" target="_blank" rel="noopener">
+        <span class="badge">{{icon:house report}}</span>
+        <span><h3>Woningwaarde rapport</h3><small>Download hier {{icon:download}}</small></span>
+      </a>
+      <a class="dl-item" href="https://www.duurzaamheidsprofiel.nl" target="_blank" rel="noopener">
+        <span class="badge">{{icon:leaf}}</span>
+        <span><h3>Duurzaamheidsrapport <span class="free">Gratis</span></h3><small>Download hier {{icon:download}}</small></span>
+      </a>
+      <a class="dl-item" href="https://www.hollandwebservices.nl" target="_blank" rel="noopener">
+        <span class="badge">{{icon:api}}</span>
+        <span><h3>Hypotheek webservices</h3><small>Lees meer {{icon:external}}</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Vrijblijvend sparren over actief beheer?</h2>
+        <p>Bel 020-7582111 of stuur een mail naar info@hypotheekbond.nl. Wij helpen je graag.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+31207582111">{{icon:contact}} 020-7582111</a>
+        <a class="btn btn-ghost" href="mailto:info@hypotheekbond.nl">{{icon:mail}} Mail ons</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Meer informatie</h4>
+        <address>
+          <strong style="color:#fff">Nationale Hypotheekbond</strong><br>
+          Diemermere 1<br>
+          1112 TA Diemen
+        </address>
+        <a class="hb-logo" href="https://www.hypotheekbond.nl" target="_blank" rel="noopener"><img src="{{img:hypotheekbond}}" alt="Hypotheekbond – a Blinqx company"></a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li class="contact-line">{{icon:contact}}<a href="tel:+31207582111">020-7582111</a></li>
+          <li class="contact-line">{{icon:mail}}<a href="mailto:info@hypotheekbond.nl">info@hypotheekbond.nl</a></li>
+          <li class="contact-line">{{icon:public}}<a href="https://www.hypotheekbond.nl" target="_blank" rel="noopener">www.hypotheekbond.nl</a></li>
+          <li class="contact-line">{{icon:public}}<a href="https://www.hfbg.nl" target="_blank" rel="noopener">www.hfbg.nl</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="https://www.actiefbeheer.nl/daarom-actief-beheer">Daarom actief beheer</a></li>
+          <li><a href="https://www.actiefbeheer.nl/actiefbeheerscan">Actiefbeheerscan</a></li>
+          <li><a href="https://www.actiefbeheer.nl/consumenten">Consumenten</a></li>
+          <li><a href="https://www.actiefbeheer.nl/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Actiefbeheer.nl · Nationale Hypotheekbond</span>
+      <span>Hypotheekbond is a Blinqx company</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
