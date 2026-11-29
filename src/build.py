@@ -11,6 +11,10 @@ Gebruik:  python3 src/build.py
 """
 import base64, json, pathlib, re
 
+# Publieke basis-URL (met / aan het eind). Nodig voor deel-previews (WhatsApp, LinkedIn,
+# Facebook): die vereisen absolute URL's. Aanpassen zodra actiefbeheer.nl hierheen wijst.
+BASE_URL = "https://jeroen-o.github.io/actiefbeheer.nl/"
+
 CONTACT = {
     "naam": "Blinqx Verzekering &amp; Hypotheek",
     "straat": "Hullenbergweg 109",
@@ -48,7 +52,15 @@ for page in sorted((src / "pages").glob("*.html")):
     meta = json.loads(meta_m.group(1))
     body = raw[meta_m.end():]
     html = layout.replace("{{css}}", css).replace("{{content}}", body)
-    html = html.replace("{{title}}", meta["title"]).replace("{{description}}", meta["description"])
+    slug = page.stem
+    url = BASE_URL if slug == "index" else f"{BASE_URL}{slug}.html"
+    for key, val in {
+        "title": meta["title"], "description": meta["description"], "url": url,
+        "og_title": meta.get("og_title", meta["title"]),
+        "og_description": meta.get("og_description", meta["description"]),
+        "og_image": f"{BASE_URL}og/{slug}.png",
+    }.items():
+        html = html.replace("{{" + key + "}}", val.replace('"', "&quot;"))
     html = re.sub(r"\{\{active:([^}]+)\}\}",
                   lambda m: ' aria-current="page"' if m.group(1) == meta.get("nav") else "", html)
     html = re.sub(r"\{\{c:([a-z_]+)\}\}", lambda m: CONTACT[m.group(1)], html)
