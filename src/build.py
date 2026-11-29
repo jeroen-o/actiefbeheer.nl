@@ -10,6 +10,7 @@ Gebruik:  python3 src/build.py
 - CONTACT hieronder    : centrale contactgegevens, te gebruiken als {{c:sleutel}}
 """
 import base64, json, pathlib, re
+import seo
 
 # Publieke basis-URL (met / aan het eind). Nodig voor deel-previews (WhatsApp, LinkedIn,
 # Facebook): die vereisen absolute URL's. Moet overeenkomen met het domein in CNAME.
@@ -73,13 +74,19 @@ layout = (src / "layout.html").read_text(encoding="utf-8")
 css = (src / "styles.css").read_text(encoding="utf-8")
 
 
+def icon_symbol(name):
+    """Blinqx-icoon als <symbol> (één keer per pagina), gebruikt via <use>."""
+    svg = (src / "icons" / f"{name}.svg").read_text(encoding="utf-8")
+    inner = re.search(r"<svg[^>]*>(.*)</svg>", svg, re.S).group(1)
+    inner = inner.replace('fill="black"', 'fill="currentColor"')
+    return f'<symbol id="i-{name}" viewBox="0 0 80 80">' + " ".join(inner.split()) + "</symbol>"
+
+
 def icon(m):
     name = m.group(1).strip().replace(" ", "-")
-    svg = (src / "icons" / f"{name}.svg").read_text(encoding="utf-8")
-    svg = re.sub(r'\s(width|height)="80"', "", svg, count=2)
-    svg = svg.replace('fill="black"', 'fill="currentColor"')
-    svg = svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
-    return " ".join(svg.split())
+    if not (src / "icons" / f"{name}.svg").exists():
+        raise SystemExit(f"icoon ontbreekt: {name}")
+    return f'<svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-{name}"/></svg>'
 
 
 def img(m):
@@ -91,6 +98,7 @@ def img(m):
     raise SystemExit(f"afbeelding ontbreekt: {name}")
 
 
+built = []
 for page in sorted((src / "pages").glob("*.html")):
     raw = page.read_text(encoding="utf-8")
     meta_m = re.match(r"\s*<!--meta\s+(\{.*?\})\s*-->\s*", raw, re.S)
@@ -103,17 +111,30 @@ for page in sorted((src / "pages").glob("*.html")):
         "title": meta["title"], "description": meta["description"], "url": url,
         "og_title": meta.get("og_title", meta["title"]),
         "og_description": meta.get("og_description", meta["description"]),
-        "og_image": f"{BASE_URL}og/{slug}.png",
+        "og_image": f"{BASE_URL}og/{'index' if slug == '404' else slug}.png",
     }.items():
         html = html.replace("{{" + key + "}}", val.replace('"', "&quot;"))
+    html = html.replace("{{jsonld}}", "" if meta.get("noindex") else seo.jsonld(slug, meta, url, BASE_URL, CONTACT, TEAM))
+    html = html.replace("{{robots}}", "noindex, follow" if meta.get("noindex") else "index, follow, max-image-preview:large")
+    html = html.replace("{{base}}", '\n<base href="/">' if slug == "404" else "")
+    html = html.replace("{{faq}}", seo.faq_html())
     html = html.replace("{{team:footer}}", team_html("footer")).replace("{{team:cards}}", team_html("cards"))
     html = re.sub(r"\{\{active:([^}]+)\}\}",
                   lambda m: ' aria-current="page"' if m.group(1) == meta.get("nav") else "", html)
     html = re.sub(r"\{\{c:([a-z_]+)\}\}", lambda m: CONTACT[m.group(1)], html)
+    used = sorted({n.strip().replace(" ", "-") for n in re.findall(r"\{\{icon:([^}]+)\}\}", html)})
     html = re.sub(r"\{\{icon:([^}]+)\}\}", icon, html)
+    sprite = ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'
+              + "".join(icon_symbol(n) for n in used) + "</svg>")
+    html = html.replace("<body>", "<body>\n" + sprite, 1)
     html = re.sub(r"\{\{img:([^}]+)\}\}", img, html)
     left = re.findall(r"\{\{[^}]*\}\}", html)
     if left:
         raise SystemExit(f"{page.name}: onvervangen placeholders {set(left)}")
     (out / page.name).write_text(html, encoding="utf-8")
     print(f"{page.name:55} {len(html):>7} bytes")
+    if not meta.get("noindex"):
+        built.append((slug, url, meta))
+
+seo.write_files(out, BASE_URL, built, CONTACT)
+print("sitemap.xml, robots.txt, llms.txt")

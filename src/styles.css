@@ -246,3 +246,41 @@ footer address{font-style:normal;line-height:1.8}
 .doclist .dn{font-weight:700;color:var(--muted);font-size:13px;text-align:right}
 .doclist svg{width:22px;height:22px;color:var(--teal)}
 @media (max-width:900px){.docs{grid-template-columns:1fr;padding:28px 20px;gap:28px}}
+
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq-wrap h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}
+.faq-wrap p{color:var(--muted)}
+.faq-wrap .more::after{display:none}
+.faq{display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px;transition:border-color .15s}
+.faq-item[open]{border-color:var(--yellow)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:48px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{font-size:17px;margin:0;line-height:1.35}
+.faq-item summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--yellow-soft);font-weight:700;font-size:20px;color:var(--navy)}
+.faq-item[open] summary::after{content:"–";background:var(--yellow)}
+.faq-item p{margin:0 0 20px;color:var(--muted);font-size:16px}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:24px}}
+
+/* Mobiel: grotere tikdoelen, geen overloop */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:56px 0}
+  .card{padding:22px}
+  .band{border-radius:18px}
+  .cta-row .btn{width:100%;justify-content:center}
+  footer ul a,.side-list a{display:inline-block;padding:4px 0}
+  .doclist li{padding:10px 14px;grid-template-columns:22px 20px 1fr}
+  .tm a{display:inline-block;padding:6px 0}
+}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+@media (max-width:900px){.dl{grid-template-columns:minmax(0,1fr)}}
+.dl-item>span:last-child{min-width:0}
+.person{grid-template-columns:120px minmax(0,1fr)}
+.person a{overflow-wrap:anywhere}
+@media (max-width:480px){.person{grid-template-columns:minmax(0,1fr)}}
+.grid>*,.contact-grid>*,.people>*{min-width:0}
+[id]{scroll-margin-top:88px}

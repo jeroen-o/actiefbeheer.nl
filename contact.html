@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact – Actiefbeheer.nl</title>
 <meta name="description" content="Neem contact op over het gebruik en de inzet van de actief beheer modules en tools, ondersteuning op kantoor of een training.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Blinqx Verzekering &amp; Hypotheek">
 <link rel="canonical" href="https://actiefbeheer.nl/contact.html">
 <meta name="theme-color" content="#1D2632">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -277,18 +279,165 @@ footer address{font-style:normal;line-height:1.8}
 .doclist svg{width:22px;height:22px;color:var(--teal)}
 @media (max-width:900px){.docs{grid-template-columns:1fr;padding:28px 20px;gap:28px}}
 
+/* FAQ */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq-wrap h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px}
+.faq-wrap p{color:var(--muted)}
+.faq-wrap .more::after{display:none}
+.faq{display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px;transition:border-color .15s}
+.faq-item[open]{border-color:var(--yellow)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:48px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{font-size:17px;margin:0;line-height:1.35}
+.faq-item summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--yellow-soft);font-weight:700;font-size:20px;color:var(--navy)}
+.faq-item[open] summary::after{content:"–";background:var(--yellow)}
+.faq-item p{margin:0 0 20px;color:var(--muted);font-size:16px}
+@media (max-width:900px){.faq-wrap{grid-template-columns:1fr;gap:24px}}
+
+/* Mobiel: grotere tikdoelen, geen overloop */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:56px 0}
+  .card{padding:22px}
+  .band{border-radius:18px}
+  .cta-row .btn{width:100%;justify-content:center}
+  footer ul a,.side-list a{display:inline-block;padding:4px 0}
+  .doclist li{padding:10px 14px;grid-template-columns:22px 20px 1fr}
+  .tm a{display:inline-block;padding:6px 0}
+}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+@media (max-width:900px){.dl{grid-template-columns:minmax(0,1fr)}}
+.dl-item>span:last-child{min-width:0}
+.person{grid-template-columns:120px minmax(0,1fr)}
+.person a{overflow-wrap:anywhere}
+@media (max-width:480px){.person{grid-template-columns:minmax(0,1fr)}}
+.grid>*,.contact-grid>*,.people>*{min-width:0}
+[id]{scroll-margin-top:88px}
+
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://actiefbeheer.nl/#organisatie",
+   "name": "Actiefbeheer.nl",
+   "url": "https://actiefbeheer.nl/",
+   "logo": "https://actiefbeheer.nl/icon-512.png",
+   "description": "Alles over actief klantbeheer en nazorg voor financieel adviseurs.",
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "Blinqx Verzekering & Hypotheek",
+    "url": "https://verzekeringhypotheek.blinqx.tech",
+    "telephone": "+31207582111",
+    "email": "relatie-vh@blinqx.tech",
+    "address": {
+     "@type": "PostalAddress",
+     "streetAddress": "Hullenbergweg 109",
+     "postalCode": "1101 CL",
+     "addressLocality": "Amsterdam",
+     "addressCountry": "NL"
+    }
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+31207582111",
+    "email": "relatie-vh@blinqx.tech",
+    "areaServed": "NL",
+    "availableLanguage": "nl"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://actiefbeheer.nl/#website",
+   "url": "https://actiefbeheer.nl/",
+   "name": "Actiefbeheer.nl",
+   "inLanguage": "nl-NL",
+   "publisher": {
+    "@id": "https://actiefbeheer.nl/#organisatie"
+   }
+  },
+  {
+   "@type": "ContactPage",
+   "@id": "https://actiefbeheer.nl/contact.html#pagina",
+   "url": "https://actiefbeheer.nl/contact.html",
+   "name": "Contact – Actiefbeheer.nl",
+   "description": "Neem contact op over het gebruik en de inzet van de actief beheer modules en tools, ondersteuning op kantoor of een training.",
+   "inLanguage": "nl-NL",
+   "isPartOf": {
+    "@id": "https://actiefbeheer.nl/#website"
+   },
+   "about": {
+    "@id": "https://actiefbeheer.nl/#organisatie"
+   },
+   "dateModified": "2026-11-29",
+   "primaryImageOfPage": "https://actiefbeheer.nl/og/contact.png",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://actiefbeheer.nl/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact",
+      "item": "https://actiefbeheer.nl/contact.html"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "Person",
+   "name": "Dirk van Haarlem",
+   "jobTitle": "Accountmanager",
+   "email": "dirk.van.haarlem@blinqx.tech",
+   "telephone": "+31612804847",
+   "sameAs": [
+    "https://www.linkedin.com/in/dirk-van-haarlem-078b636/"
+   ],
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Blinqx Verzekering & Hypotheek"
+   }
+  },
+  {
+   "@type": "Person",
+   "name": "Jeroen Oversteegen",
+   "jobTitle": "Non Executive Director Business Partners",
+   "email": "jeroen.oversteegen@blinqx.tech",
+   "telephone": "+31621247257",
+   "sameAs": [
+    "https://www.linkedin.com/in/oversteegen/"
+   ],
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Blinqx Verzekering & Hypotheek"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-apps" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M26 13L17.0001 8L8 13V23L17.0001 28L26 23V13ZM17.0001 13.7198L13 15.942V20.058L17.0001 22.2802L21 20.058V15.942L17.0001 13.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M26 57L17.0001 52L8 57V67L17.0001 72L26 67V57ZM17.0001 57.7198L13 59.942V64.058L17.0001 66.2802L21 64.058V59.942L17.0001 57.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M17.0001 30L26 35V45L17.0001 50L8 45V35L17.0001 30ZM13 37.942L17.0001 35.7198L21 37.942V42.058L17.0001 44.2802L13 42.058V37.942Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M71 13L62.0001 8L53 13V23L62.0001 28L71 23V13ZM62.0001 13.7198L58 15.942V20.058L62.0001 22.2802L66 20.058V15.942L62.0001 13.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M62.0001 52L71 57V67L62.0001 72L53 67V57L62.0001 52ZM58 59.942L62.0001 57.7198L66 59.942V64.058L62.0001 66.2802L58 64.058V59.942Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M72 35L63.0001 30L54 35V45L63.0001 50L72 45V35ZM63.0001 35.7198L59 37.942V42.058L63.0001 44.2802L67 42.058V37.942L63.0001 35.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M39.5001 8L48.5 13V23L39.5001 28L30.5 23V13L39.5001 8ZM35.5 15.942L39.5001 13.7198L43.5 15.942V20.058L39.5001 22.2802L35.5 20.058V15.942Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M48.5 57L39.5001 52L30.5 57V67L39.5001 72L48.5 67V57ZM39.5001 57.7198L35.5 59.942V64.058L39.5001 66.2802L43.5 64.058V59.942L39.5001 57.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M39.5001 30L48.5 35V45L39.5001 50L30.5 45V35L39.5001 30ZM35.5 37.942L39.5001 35.7198L43.5 37.942V42.058L39.5001 44.2802L35.5 42.058V37.942Z" fill="currentColor"/></symbol><symbol id="i-collaboration" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.5001 7L33 13.5V26.5L24.1539 31.5L30.6839 31.5L35.5 35.8973V40H30.5V38.1027L28.7447 36.5L14.2553 36.5001L12.5 38.1027V40H7.5V35.8973L12.3161 31.5001L18.8464 31.5001L10 26.5V13.5L21.5001 7ZM15 16.4173L21.5001 12.7434L28 16.4173V23.5827L21.5001 27.2566L15 23.5827V16.4173Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M58.5001 37L70 43.5V56.5L61.1539 61.5L67.6839 61.5L72.5 65.8973V70H67.5V68.1027L65.7447 66.5L51.2553 66.5001L49.5 68.1027V70H44.5V65.8973L49.3161 61.5001L55.8464 61.5001L47 56.5V43.5L58.5001 37ZM52 46.4173L58.5001 42.7434L65 46.4173V53.5827L58.5001 57.2566L52 53.5827V46.4173Z" fill="currentColor"/> <path d="M14.5 47H19.5V53.9645L26.0355 60.5H33V65.5H23.9645L14.5 56.0355V47Z" fill="currentColor"/> <path d="M60.5 30H65.5V20.9645L56.0355 11.5L47 11.5V16.5L53.9645 16.5L60.5 23.0355V30Z" fill="currentColor"/></symbol><symbol id="i-contact" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M73 43H44V53H41L27 39V36H37V7H15L7.00012 21L7 50L30 73H59L73 65V43ZM22 41.0711L38.9289 58H49V48H68V62.0984L57.6722 68H32.0711L12 47.9289L12.0001 22.3278L17.9016 12H32V31H22V41.0711Z" fill="currentColor"/> <path d="M42 32.5H44.9645L47.5 35.0355V38H52.5V32.9645L47.0355 27.5H42V32.5Z" fill="currentColor"/> <path d="M50.9645 22.5H42V17.5H53.0355L62.5 26.9645V38H57.5V29.0355L50.9645 22.5Z" fill="currentColor"/> <path d="M42 12.5H56.9645L67.5 23.0355V38H72.5V20.9645L59.0355 7.5H42V12.5Z" fill="currentColor"/></symbol><symbol id="i-education" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.5 38.9924L7 33.5L40 19.5L73 33.5L67.5 35.5833V50.6956L69.5 53.1917V60.5H60.5V53.1918L62.5 50.6956V37.4773L58.5 38.9924V53.7151L49.8647 60.5H30.1353L21.5 53.7151V38.9924ZM26.5 40.8864V51.2849L31.8647 55.5H48.1353L53.5 51.2849V40.8864L40 46L26.5 40.8864ZM40 40.6533L20.4217 33.2373L40 24.9313L59.5783 33.2373L40 40.6533Z" fill="currentColor"/></symbol><symbol id="i-forward" viewBox="0 0 80 80"><path d="M48.7678 18.2319L70.5355 39.9997L48.7678 61.7675L45.2322 58.2319L60.9643 42.4999H13V37.4999H60.9646L45.2322 21.7675L48.7678 18.2319Z" fill="currentColor"/></symbol><symbol id="i-hexagon" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM40.0003 12.7064L15 26.4564V53.5436L40.0003 67.2936L65 53.5437V26.4563L40.0003 12.7064Z" fill="currentColor"/></symbol><symbol id="i-location" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M40.0001 19L51 25.25V37.75L40.0001 44L29 37.75V25.25L40.0001 19ZM34 28.1598L40.0001 24.7507L46 28.1598V34.8402L40.0001 38.2493L34 34.8402V28.1598Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M40 7L62 19V42.5L40 73L18 42.5V19L40 7ZM23 21.9682L40 12.6954L57 21.9682V40.8849L40 64.4531L23 40.8849V21.9682Z" fill="currentColor"/></symbol><symbol id="i-mail" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 67V13H73V67H7ZM12 18H68V24.7601L40 40.6268L12 24.7601V18ZM12 30.5071V62H68V30.5071L40 46.3737L12 30.5071Z" fill="currentColor"/></symbol><symbol id="i-menu" viewBox="0 0 80 80"><path d="M67 22.5H13V17.5H67V22.5Z" fill="currentColor"/> <path d="M67 42.5H13V37.5H67V42.5Z" fill="currentColor"/> <path d="M13 62.5H67V57.5H13V62.5Z" fill="currentColor"/></symbol><symbol id="i-public" viewBox="0 0 80 80"><path fill-rule="evenodd" clip-rule="evenodd" d="M50.5 30.9648V40.3379L45.7568 43.5H35.5V53H30.5V26.5H46.0352L50.5 30.9648ZM35.5 38.5H44.2432L45.5 37.6621V33.0352L43.9648 31.5H35.5V38.5Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5V56.5L40 73L10 56.5V23.5L40 7L70 23.5ZM15 26.4551V53.5439L40 67.293L65 53.5439V26.4551L40 12.7061L15 26.4551Z" fill="currentColor"/></symbol></svg>
 <a class="skip" href="#main">Naar inhoud</a>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="Actiefbeheer.nl – home">
-      <span class="mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5L40.0003 7L10 23.5V56.5L40.0003 73L70 56.5V23.5ZM40.0003 12.7064L15 26.4564V53.5436L40.0003 67.2936L65 53.5437V26.4563L40.0003 12.7064Z" fill="currentColor"/> </svg></span>
+      <span class="mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-hexagon"/></svg></span>
       <span>Actiefbeheer<b>.nl</b><span class="by">een activiteit van Blinqx</span></span>
     </a>
-    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M67 22.5H13V17.5H67V22.5Z" fill="currentColor"/> <path d="M67 42.5H13V37.5H67V42.5Z" fill="currentColor"/> <path d="M13 62.5H67V57.5H13V62.5Z" fill="currentColor"/> </svg></button>
+    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-menu"/></svg></button>
     <ul class="menu" id="menu">
       <li><a href="index.html">Home</a></li>
       <li><a href="daarom-actief-beheer.html">Daarom actief beheer</a></li>
@@ -314,19 +463,19 @@ footer address{font-style:normal;line-height:1.8}
   <div class="wrap">
     <div class="contact-grid">
       <div class="c-card">
-        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M73 43H44V53H41L27 39V36H37V7H15L7.00012 21L7 50L30 73H59L73 65V43ZM22 41.0711L38.9289 58H49V48H68V62.0984L57.6722 68H32.0711L12 47.9289L12.0001 22.3278L17.9016 12H32V31H22V41.0711Z" fill="currentColor"/> <path d="M42 32.5H44.9645L47.5 35.0355V38H52.5V32.9645L47.0355 27.5H42V32.5Z" fill="currentColor"/> <path d="M50.9645 22.5H42V17.5H53.0355L62.5 26.9645V38H57.5V29.0355L50.9645 22.5Z" fill="currentColor"/> <path d="M42 12.5H56.9645L67.5 23.0355V38H72.5V20.9645L59.0355 7.5H42V12.5Z" fill="currentColor"/> </svg></div>
+        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-contact"/></svg></div>
         <h3>Bel ons</h3>
         <p>Voor vragen over modules, tools, ondersteuning of training.</p>
         <a class="big" href="tel:+31207582111">020 - 758 21 11</a>
       </div>
       <div class="c-card">
-        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7 67V13H73V67H7ZM12 18H68V24.7601L40 40.6268L12 24.7601V18ZM12 30.5071V62H68V30.5071L40 46.3737L12 30.5071Z" fill="currentColor"/> </svg></div>
+        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-mail"/></svg></div>
         <h3>Mail ons</h3>
         <p>We reageren zo snel mogelijk.</p>
         <a class="big" href="mailto:relatie-vh@blinqx.tech">relatie-vh@blinqx.tech</a>
       </div>
       <div class="c-card">
-        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M40.0001 19L51 25.25V37.75L40.0001 44L29 37.75V25.25L40.0001 19ZM34 28.1598L40.0001 24.7507L46 28.1598V34.8402L40.0001 38.2493L34 34.8402V28.1598Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M40 7L62 19V42.5L40 73L18 42.5V19L40 7ZM23 21.9682L40 12.6954L57 21.9682V40.8849L40 64.4531L23 40.8849V21.9682Z" fill="currentColor"/> </svg></div>
+        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-location"/></svg></div>
         <h3>Bezoekadres</h3>
         <p>Blinqx Verzekering &amp; Hypotheek<br>Hullenbergweg 109<br>1101 CL Amsterdam</p>
         <a class="big" href="https://www.google.com/maps/search/?api=1&amp;query=Hullenbergweg+109,+1101+CL+Amsterdam" target="_blank" rel="noopener">Plan je route</a>
@@ -351,8 +500,8 @@ footer address{font-style:normal;line-height:1.8}
     <h3>Dirk van Haarlem</h3>
     <p class="role">Accountmanager</p>
     <ul class="side-list">
-      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M73 43H44V53H41L27 39V36H37V7H15L7.00012 21L7 50L30 73H59L73 65V43ZM22 41.0711L38.9289 58H49V48H68V62.0984L57.6722 68H32.0711L12 47.9289L12.0001 22.3278L17.9016 12H32V31H22V41.0711Z" fill="currentColor"/> <path d="M42 32.5H44.9645L47.5 35.0355V38H52.5V32.9645L47.0355 27.5H42V32.5Z" fill="currentColor"/> <path d="M50.9645 22.5H42V17.5H53.0355L62.5 26.9645V38H57.5V29.0355L50.9645 22.5Z" fill="currentColor"/> <path d="M42 12.5H56.9645L67.5 23.0355V38H72.5V20.9645L59.0355 7.5H42V12.5Z" fill="currentColor"/> </svg><a href="tel:+31612804847">06 12 80 48 47</a></li>
-      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7 67V13H73V67H7ZM12 18H68V24.7601L40 40.6268L12 24.7601V18ZM12 30.5071V62H68V30.5071L40 46.3737L12 30.5071Z" fill="currentColor"/> </svg><a href="mailto:dirk.van.haarlem@blinqx.tech">dirk.van.haarlem@blinqx.tech</a></li>
+      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-contact"/></svg><a href="tel:+31612804847">06 12 80 48 47</a></li>
+      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-mail"/></svg><a href="mailto:dirk.van.haarlem@blinqx.tech">dirk.van.haarlem@blinqx.tech</a></li>
       <li><span class="li-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><a href="https://www.linkedin.com/in/dirk-van-haarlem-078b636/" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </div>
@@ -363,8 +512,8 @@ footer address{font-style:normal;line-height:1.8}
     <h3>Jeroen Oversteegen</h3>
     <p class="role">Non Executive Director Business Partners</p>
     <ul class="side-list">
-      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M73 43H44V53H41L27 39V36H37V7H15L7.00012 21L7 50L30 73H59L73 65V43ZM22 41.0711L38.9289 58H49V48H68V62.0984L57.6722 68H32.0711L12 47.9289L12.0001 22.3278L17.9016 12H32V31H22V41.0711Z" fill="currentColor"/> <path d="M42 32.5H44.9645L47.5 35.0355V38H52.5V32.9645L47.0355 27.5H42V32.5Z" fill="currentColor"/> <path d="M50.9645 22.5H42V17.5H53.0355L62.5 26.9645V38H57.5V29.0355L50.9645 22.5Z" fill="currentColor"/> <path d="M42 12.5H56.9645L67.5 23.0355V38H72.5V20.9645L59.0355 7.5H42V12.5Z" fill="currentColor"/> </svg><a href="tel:+31621247257">+31 6 21 247 257</a></li>
-      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7 67V13H73V67H7ZM12 18H68V24.7601L40 40.6268L12 24.7601V18ZM12 30.5071V62H68V30.5071L40 46.3737L12 30.5071Z" fill="currentColor"/> </svg><a href="mailto:jeroen.oversteegen@blinqx.tech">jeroen.oversteegen@blinqx.tech</a></li>
+      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-contact"/></svg><a href="tel:+31621247257">+31 6 21 247 257</a></li>
+      <li><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-mail"/></svg><a href="mailto:jeroen.oversteegen@blinqx.tech">jeroen.oversteegen@blinqx.tech</a></li>
       <li><span class="li-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><a href="https://www.linkedin.com/in/oversteegen/" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </div>
@@ -383,22 +532,22 @@ footer address{font-style:normal;line-height:1.8}
     </div>
     <div class="grid">
       <article class="card">
-        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M26 13L17.0001 8L8 13V23L17.0001 28L26 23V13ZM17.0001 13.7198L13 15.942V20.058L17.0001 22.2802L21 20.058V15.942L17.0001 13.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M26 57L17.0001 52L8 57V67L17.0001 72L26 67V57ZM17.0001 57.7198L13 59.942V64.058L17.0001 66.2802L21 64.058V59.942L17.0001 57.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M17.0001 30L26 35V45L17.0001 50L8 45V35L17.0001 30ZM13 37.942L17.0001 35.7198L21 37.942V42.058L17.0001 44.2802L13 42.058V37.942Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M71 13L62.0001 8L53 13V23L62.0001 28L71 23V13ZM62.0001 13.7198L58 15.942V20.058L62.0001 22.2802L66 20.058V15.942L62.0001 13.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M62.0001 52L71 57V67L62.0001 72L53 67V57L62.0001 52ZM58 59.942L62.0001 57.7198L66 59.942V64.058L62.0001 66.2802L58 64.058V59.942Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M72 35L63.0001 30L54 35V45L63.0001 50L72 45V35ZM63.0001 35.7198L59 37.942V42.058L63.0001 44.2802L67 42.058V37.942L63.0001 35.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M39.5001 8L48.5 13V23L39.5001 28L30.5 23V13L39.5001 8ZM35.5 15.942L39.5001 13.7198L43.5 15.942V20.058L39.5001 22.2802L35.5 20.058V15.942Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M48.5 57L39.5001 52L30.5 57V67L39.5001 72L48.5 67V57ZM39.5001 57.7198L35.5 59.942V64.058L39.5001 66.2802L43.5 64.058V59.942L39.5001 57.7198Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M39.5001 30L48.5 35V45L39.5001 50L30.5 45V35L39.5001 30ZM35.5 37.942L39.5001 35.7198L43.5 37.942V42.058L39.5001 44.2802L35.5 42.058V37.942Z" fill="currentColor"/> </svg></div>
+        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-apps"/></svg></div>
         <h3>Modules en tools</h3>
         <p>Uitleg over het gebruik en de inzet van de diverse actief beheer modules en tools.</p>
-        <a class="more" href="index.html#toepassingen"><span>Bekijk de toepassingen</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M48.7678 18.2319L70.5355 39.9997L48.7678 61.7675L45.2322 58.2319L60.9643 42.4999H13V37.4999H60.9646L45.2322 21.7675L48.7678 18.2319Z" fill="currentColor"/> </svg></a>
+        <a class="more" href="index.html#toepassingen"><span>Bekijk de toepassingen</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-forward"/></svg></a>
       </article>
       <article class="card">
-        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M21.5001 7L33 13.5V26.5L24.1539 31.5L30.6839 31.5L35.5 35.8973V40H30.5V38.1027L28.7447 36.5L14.2553 36.5001L12.5 38.1027V40H7.5V35.8973L12.3161 31.5001L18.8464 31.5001L10 26.5V13.5L21.5001 7ZM15 16.4173L21.5001 12.7434L28 16.4173V23.5827L21.5001 27.2566L15 23.5827V16.4173Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M58.5001 37L70 43.5V56.5L61.1539 61.5L67.6839 61.5L72.5 65.8973V70H67.5V68.1027L65.7447 66.5L51.2553 66.5001L49.5 68.1027V70H44.5V65.8973L49.3161 61.5001L55.8464 61.5001L47 56.5V43.5L58.5001 37ZM52 46.4173L58.5001 42.7434L65 46.4173V53.5827L58.5001 57.2566L52 53.5827V46.4173Z" fill="currentColor"/> <path d="M14.5 47H19.5V53.9645L26.0355 60.5H33V65.5H23.9645L14.5 56.0355V47Z" fill="currentColor"/> <path d="M60.5 30H65.5V20.9645L56.0355 11.5L47 11.5V16.5L53.9645 16.5L60.5 23.0355V30Z" fill="currentColor"/> </svg></div>
+        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-collaboration"/></svg></div>
         <h3>Ondersteuning op kantoor</h3>
         <p>Ondersteuning bij je op kantoor bij het inrichten van actief beheer.</p>
-        <a class="more" href="mailto:relatie-vh@blinqx.tech"><span>Neem contact op</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M48.7678 18.2319L70.5355 39.9997L48.7678 61.7675L45.2322 58.2319L60.9643 42.4999H13V37.4999H60.9646L45.2322 21.7675L48.7678 18.2319Z" fill="currentColor"/> </svg></a>
+        <a class="more" href="mailto:relatie-vh@blinqx.tech"><span>Neem contact op</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-forward"/></svg></a>
       </article>
       <article class="card">
-        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M21.5 38.9924L7 33.5L40 19.5L73 33.5L67.5 35.5833V50.6956L69.5 53.1917V60.5H60.5V53.1918L62.5 50.6956V37.4773L58.5 38.9924V53.7151L49.8647 60.5H30.1353L21.5 53.7151V38.9924ZM26.5 40.8864V51.2849L31.8647 55.5H48.1353L53.5 51.2849V40.8864L40 46L26.5 40.8864ZM40 40.6533L20.4217 33.2373L40 24.9313L59.5783 33.2373L40 40.6533Z" fill="currentColor"/> </svg></div>
+        <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-education"/></svg></div>
         <h3>Training en opleiding</h3>
         <p>Een training en opleiding inzake het inrichten van actief beheer binnen jullie organisatie.</p>
-        <a class="more" href="mailto:relatie-vh@blinqx.tech"><span>Neem contact op</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M48.7678 18.2319L70.5355 39.9997L48.7678 61.7675L45.2322 58.2319L60.9643 42.4999H13V37.4999H60.9646L45.2322 21.7675L48.7678 18.2319Z" fill="currentColor"/> </svg></a>
+        <a class="more" href="mailto:relatie-vh@blinqx.tech"><span>Neem contact op</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-forward"/></svg></a>
       </article>
     </div>
   </div>
@@ -421,9 +570,9 @@ footer address{font-style:normal;line-height:1.8}
       <div>
         <h4>Contact</h4>
         <ul>
-          <li class="contact-line"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M73 43H44V53H41L27 39V36H37V7H15L7.00012 21L7 50L30 73H59L73 65V43ZM22 41.0711L38.9289 58H49V48H68V62.0984L57.6722 68H32.0711L12 47.9289L12.0001 22.3278L17.9016 12H32V31H22V41.0711Z" fill="currentColor"/> <path d="M42 32.5H44.9645L47.5 35.0355V38H52.5V32.9645L47.0355 27.5H42V32.5Z" fill="currentColor"/> <path d="M50.9645 22.5H42V17.5H53.0355L62.5 26.9645V38H57.5V29.0355L50.9645 22.5Z" fill="currentColor"/> <path d="M42 12.5H56.9645L67.5 23.0355V38H72.5V20.9645L59.0355 7.5H42V12.5Z" fill="currentColor"/> </svg><a href="tel:+31207582111">020 - 758 21 11</a></li>
-          <li class="contact-line"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M7 67V13H73V67H7ZM12 18H68V24.7601L40 40.6268L12 24.7601V18ZM12 30.5071V62H68V30.5071L40 46.3737L12 30.5071Z" fill="currentColor"/> </svg><a href="mailto:relatie-vh@blinqx.tech">relatie-vh@blinqx.tech</a></li>
-          <li class="contact-line"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M50.5 30.9648V40.3379L45.7568 43.5H35.5V53H30.5V26.5H46.0352L50.5 30.9648ZM35.5 38.5H44.2432L45.5 37.6621V33.0352L43.9648 31.5H35.5V38.5Z" fill="currentColor"/> <path fill-rule="evenodd" clip-rule="evenodd" d="M70 23.5V56.5L40 73L10 56.5V23.5L40 7L70 23.5ZM15 26.4551V53.5439L40 67.293L65 53.5439V26.4551L40 12.7061L15 26.4551Z" fill="currentColor"/> </svg><a href="https://verzekeringhypotheek.blinqx.tech" target="_blank" rel="noopener">verzekeringhypotheek.blinqx.tech</a></li>
+          <li class="contact-line"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-contact"/></svg><a href="tel:+31207582111">020 - 758 21 11</a></li>
+          <li class="contact-line"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-mail"/></svg><a href="mailto:relatie-vh@blinqx.tech">relatie-vh@blinqx.tech</a></li>
+          <li class="contact-line"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-public"/></svg><a href="https://verzekeringhypotheek.blinqx.tech" target="_blank" rel="noopener">verzekeringhypotheek.blinqx.tech</a></li>
         </ul>
       </div>
       <div>
