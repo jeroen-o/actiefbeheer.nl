@@ -27,6 +27,46 @@ CONTACT = {
     "route_url": "https://www.google.com/maps/search/?api=1&amp;query=Hullenbergweg+109,+1101+CL+Amsterdam",
 }
 
+# Contactpersonen: in de footer ({{team:footer}}) en op de contactpagina ({{team:cards}}).
+TEAM = [
+    {"naam": "Dirk van Haarlem", "functie": "Accountmanager", "foto": "team-dirk",
+     "tel": "06 12 80 48 47", "tel_link": "+31612804847",
+     "email": "dirk.van.haarlem@blinqx.tech",
+     "linkedin": "https://www.linkedin.com/in/dirk-van-haarlem-078b636/"},
+    {"naam": "Jeroen Oversteegen", "functie": "Non Executive Director Business Partners", "foto": "team-jeroen",
+     "tel": "+31 6 21 247 257", "tel_link": "+31621247257",
+     "email": "jeroen.oversteegen@blinqx.tech",
+     "linkedin": "https://www.linkedin.com/in/oversteegen/"},
+]
+
+LINKEDIN_SVG = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>')
+
+
+def team_html(kind):
+    out = []
+    for p in TEAM:
+        if kind == "footer":
+            out.append(f'''<li class="tm">
+  <img src="{{{{img:{p["foto"]}}}}}" alt="{p["naam"]}" width="56" height="56" loading="lazy">
+  <div><strong>{p["naam"]}</strong><span>{p["functie"]}</span>
+  <a href="tel:{p["tel_link"]}">{p["tel"]}</a> · <a href="mailto:{p["email"]}">E-mail</a> · <a href="{p["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a></div>
+</li>''')
+        else:
+            out.append(f'''<article class="person">
+  <img src="{{{{img:{p["foto"]}}}}}" alt="{p["naam"]}" width="120" height="120" loading="lazy">
+  <div>
+    <h3>{p["naam"]}</h3>
+    <p class="role">{p["functie"]}</p>
+    <ul class="side-list">
+      <li>{{{{icon:contact}}}}<a href="tel:{p["tel_link"]}">{p["tel"]}</a></li>
+      <li>{{{{icon:mail}}}}<a href="mailto:{p["email"]}">{p["email"]}</a></li>
+      <li><span class="li-ic">{LINKEDIN_SVG}</span><a href="{p["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</article>''')
+    return "\n".join(out)
+
+
 src = pathlib.Path(__file__).parent
 out = src.parent
 layout = (src / "layout.html").read_text(encoding="utf-8")
@@ -43,8 +83,12 @@ def icon(m):
 
 
 def img(m):
-    data = base64.b64encode((src / "img" / f"{m.group(1)}.png").read_bytes()).decode()
-    return "data:image/png;base64," + data
+    name = m.group(1)
+    for ext, mime in (("png", "image/png"), ("jpg", "image/jpeg")):
+        f = src / "img" / f"{name}.{ext}"
+        if f.exists():
+            return f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode()
+    raise SystemExit(f"afbeelding ontbreekt: {name}")
 
 
 for page in sorted((src / "pages").glob("*.html")):
@@ -62,6 +106,7 @@ for page in sorted((src / "pages").glob("*.html")):
         "og_image": f"{BASE_URL}og/{slug}.png",
     }.items():
         html = html.replace("{{" + key + "}}", val.replace('"', "&quot;"))
+    html = html.replace("{{team:footer}}", team_html("footer")).replace("{{team:cards}}", team_html("cards"))
     html = re.sub(r"\{\{active:([^}]+)\}\}",
                   lambda m: ' aria-current="page"' if m.group(1) == meta.get("nav") else "", html)
     html = re.sub(r"\{\{c:([a-z_]+)\}\}", lambda m: CONTACT[m.group(1)], html)
