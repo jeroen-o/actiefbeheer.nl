@@ -343,6 +343,11 @@ img{max-width:100%;height:auto}
 .tm-links a{color:#E8EDF4}
 h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
 
+.grid.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.grid.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid.four{grid-template-columns:1fr}}
+.card p a{position:relative;z-index:1;color:var(--navy);font-weight:600;text-decoration:none;border-bottom:2px solid var(--yellow)}
+
 </style>
 <script type="application/ld+json">
 {
@@ -564,7 +569,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
         <div class="badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-dashboard"/></svg></div>
         <p class="tag">Scan</p>
         <h3>Actiefbeheerscan</h3>
-        <p>Maak gebruik van de diverse Actiefbeheerscans om het beheer en nazorg optimaal in te richten.</p>
+        <p>Maak gebruik van de diverse Actiefbeheerscans om het beheer en nazorg optimaal in te richten. Met kant-en-klare formulieren voor <a href="https://www.hypotheek-formulieren.nl/" target="_blank" rel="noopener">hypotheek</a>, <a href="https://www.assurantie-formulieren.nl/" target="_blank" rel="noopener">assurantiën</a> en <a href="https://www.nazorg-formulieren.nl/" target="_blank" rel="noopener">nazorg</a>, en een <a href="handleiding-vragenlijsten.html">handleiding</a> om zelf vragenlijsten te bouwen.</p>
         <a class="more" href="http://www.actiefbeheerscan.nl" target="_blank" rel="noopener"><span>Lees meer</span><svg aria-hidden="true" focusable="false" viewBox="0 0 80 80"><use href="#i-forward"/></svg></a>
       </article>
 
@@ -792,6 +797,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
           <li><a href="consumenten.html">Consumenten</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="wat-zegt-de-afm-over-nazorg-en-actiefbeheer.html">Wat zegt de AFM?</a></li>
+          <li><a href="handleiding-vragenlijsten.html">Handleiding vragenlijsten</a></li>
         </ul>
       </div>
     </div>

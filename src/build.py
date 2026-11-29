@@ -136,5 +136,51 @@ for page in sorted((src / "pages").glob("*.html")):
     if not meta.get("noindex"):
         built.append((slug, url, meta))
 
+# Statische pagina's (src/static): eigen opmaak, krijgen alleen SEO/deel-tags en een terugknop.
+STATIC = {
+    "handleiding-vragenlijsten": {
+        "title": "Handleiding vragenlijsten Actiefbeheerscan – Actiefbeheer.nl",
+        "description": "Stappenplannen voor een openbare en een privé vragenlijst in Actiefbeheerscan, met keuzehulp, checklist en AFM- en AVG-aandachtspunten. Hand-out bij de training Nazorg en actief beheer.",
+        "og_title": "Handleiding: vragenlijsten bouwen in Actiefbeheerscan",
+        "og_description": "Openbaar of privé? Stap voor stap een nazorgvragenlijst maken, verspreiden en opvolgen. Inclusief AFM- en AVG-tips.",
+        "og_image": "actiefbeheerscan",
+    },
+}
+for slug, m in STATIC.items():
+    page_html = (src / "static" / f"{slug}.html").read_text(encoding="utf-8")
+    url = f"{BASE_URL}{slug}.html"
+    esc = lambda v: v.replace("&", "&amp;").replace('"', "&quot;")
+    head = f'''
+<meta name="description" content="{esc(m["description"])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#1D2632">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Actiefbeheer.nl">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(m["og_title"])}">
+<meta property="og:description" content="{esc(m["og_description"])}">
+<meta property="og:image" content="{BASE_URL}og/{m["og_image"]}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(m["og_title"])}">
+<meta name="twitter:description" content="{esc(m["og_description"])}">
+<meta name="twitter:image" content="{BASE_URL}og/{m["og_image"]}.png">
+<style>@media (max-width:480px){{.ex{{display:inline;overflow-wrap:anywhere}}}}</style>
+{seo.jsonld(slug, {**m, "crumb": m["og_title"].split(":")[0]}, url, BASE_URL, CONTACT, [])}'''
+    page_html = re.sub(r"(<title>)[^<]*(</title>)", lambda x: x.group(1) + m["title"] + x.group(2), page_html, count=1)
+    page_html = page_html.replace("</title>", "</title>" + head, 1)
+    back = ('<a href="index.html" class="ab-back" style="display:inline-flex;align-items:center;gap:6px;'
+            'color:#FFCD00;font-weight:700;font-size:14px;text-decoration:none;margin:0 0 14px">&larr; Actiefbeheer.nl</a><br>')
+    page_html = page_html.replace('<header class="top noprint">\n  <div class="wrap">', '<header class="top noprint">\n  <div class="wrap">\n    ' + back, 1)
+    (out / f"{slug}.html").write_text(page_html, encoding="utf-8")
+    built.append((slug, url, m))
+    print(f"{slug}.html (statisch)")
+
 seo.write_files(out, BASE_URL, built, CONTACT)
 print("sitemap.xml, robots.txt, llms.txt")
