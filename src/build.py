@@ -24,6 +24,7 @@ CONTACT = {
     "email": "relatie-vh@blinqx.tech",
     "web": "verzekeringhypotheek.blinqx.tech",
     "web_url": "https://verzekeringhypotheek.blinqx.tech",
+    "route_url": "https://www.google.com/maps/search/?api=1&amp;query=Hullenbergweg+109,+1101+CL+Amsterdam",
 }
 
 src = pathlib.Path(__file__).parent
