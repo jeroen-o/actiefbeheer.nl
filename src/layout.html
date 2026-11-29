@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M70 23.5L40 7 10 23.5v33L40 73l30-16.5z' fill='%23FFCD00'/%3E%3C/svg%3E">
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar inhoud</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Actiefbeheer.nl – home">
+      <span class="mark">{{icon:hexagon}}</span>
+      <span>Actiefbeheer<b>.nl</b><span class="by">een activiteit van Blinqx</span></span>
+    </a>
+    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">{{icon:menu}}</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html"{{active:index}}>Home</a></li>
+      <li><a href="daarom-actief-beheer.html"{{active:daarom-actief-beheer}}>Daarom actief beheer</a></li>
+      <li><a href="actiefbeheerscan.html"{{active:actiefbeheerscan}}>Actiefbeheerscan</a></li>
+      <li><a href="consumenten.html"{{active:consumenten}}>Consumenten</a></li>
+      <li><a href="contact.html"{{active:contact}}>Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Meer informatie</h4>
+        <address>
+          <strong style="color:#fff">{{c:naam}}</strong><br>
+          {{c:straat}}<br>
+          {{c:postcode}}
+        </address>
+        <a class="bx-logo" href="{{c:web_url}}" target="_blank" rel="noopener"><img src="{{img:blinqx-vh-wit}}" alt="Blinqx Verzekering &amp; Hypotheek"></a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li class="contact-line">{{icon:contact}}<a href="tel:{{c:tel_link}}">{{c:tel}}</a></li>
+          <li class="contact-line">{{icon:mail}}<a href="mailto:{{c:email}}">{{c:email}}</a></li>
+          <li class="contact-line">{{icon:public}}<a href="{{c:web_url}}" target="_blank" rel="noopener">{{c:web}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="daarom-actief-beheer.html">Daarom actief beheer</a></li>
+          <li><a href="actiefbeheerscan.html">Actiefbeheerscan</a></li>
+          <li><a href="consumenten.html">Consumenten</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="wat-zegt-de-afm-over-nazorg-en-actiefbeheer.html">Wat zegt de AFM?</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Actiefbeheer.nl</span>
+      <span>Actiefbeheer.nl is een activiteit van Blinqx Verzekering &amp; Hypotheek</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
